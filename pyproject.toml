@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datasette-bearoff"
+version = "0.1.0"
+description = "Explore bear-off finish times and equal-pip positions in Datasette with offline SQLite functions and a reproducible example database."
+authors = [{name="Poyesh Software"}]
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "datasette_bearoff/TABLE-LICENSE.txt"]
+requires-python = ">=3.10"
+dependencies = ["datasette>=0.64,<2"]
+keywords = ["datasette", "sqlite", "statistics", "backgammon"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio"]
+
+[project.entry-points.datasette]
+bearoff = "datasette_bearoff"
+
+[project.urls]
+Documentation = "https://github.com/poyeshsoftware/datasette-bearoff#readme"
+Source = "https://github.com/poyeshsoftware/datasette-bearoff"
+Issues = "https://github.com/poyeshsoftware/datasette-bearoff/issues"
+
+[tool.setuptools]
+packages = ["datasette_bearoff"]
+
+[tool.setuptools.package-data]
+datasette_bearoff = ["bear.bin", "TABLE-LICENSE.txt"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
